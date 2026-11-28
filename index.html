@@ -49,11 +49,13 @@ strong{font-weight:600}
 .nav a.link{display:block;text-decoration:none;font-family:var(--f-body);font-weight:500;font-size:.95rem;padding:.6rem .9rem;color:var(--muted);transition:background .2s,color .2s;white-space:nowrap}
 .nav a.link:hover{color:var(--fg);background:var(--panel-2)}
 .nav a.link.active{color:var(--inv-fg);background:var(--inv-bg)}
-.burger{display:none;height:44px;padding:0 14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;align-items:center;justify-content:center}
-.burger span{display:block;width:16px;height:16px;position:relative;transition:transform .25s}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor}
-.burger span::after{transform:rotate(90deg)}
-.burger[aria-expanded="true"] span{transform:rotate(45deg)}
+.burger{display:none;width:44px;height:44px;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:currentColor;position:relative;transition:transform .25s,background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
 @media (max-width:900px){
   .burger{display:inline-flex}
   .nav ul{position:absolute;top:var(--nav-h);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));flex-direction:column;padding:6px;display:none}
@@ -63,7 +65,7 @@ strong{font-weight:600}
 
 /* ---------- Grundbausteine ---------- */
 main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px));min-height:100vh;background:var(--bg)}
-section.area{min-height:calc(100vh - var(--nav-h));padding-block:clamp(2.5rem,6vw,4.5rem) clamp(3.5rem,8vw,6rem)}
+section.area{min-height:calc(100vh - var(--nav-h));scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-block:clamp(2.5rem,6vw,4.5rem) clamp(3.5rem,8vw,6rem)}
 .eyebrow{display:flex;align-items:center;gap:1rem;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1.6rem}
 .eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
 .h2{font-family:var(--f-body);font-weight:500;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;line-height:1.02;max-width:20ch}
@@ -163,7 +165,7 @@ section.area{min-height:calc(100vh - var(--nav-h));padding-block:clamp(2.5rem,6v
 .howto{border:1px solid var(--line);padding:1.3rem 1.4rem .6rem;background:var(--panel)}
 .howto > strong{font-family:var(--f-mono);font-weight:400;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 @media (max-width:860px){.lib-head{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
-.filters-bar{position:sticky;top:calc(var(--nav-h) + env(safe-area-inset-top,0px));z-index:5;margin-top:2.5rem;padding-block:.75rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.filters-bar{position:sticky;top:calc(var(--nav-h) + env(safe-area-inset-top,0px));z-index:5;margin-top:0;padding-block:.75rem;background:var(--bg);border-bottom:1px solid var(--line)}
 .filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .filters::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;font:400 .8rem/1 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;padding:.75rem .95rem;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -268,6 +270,14 @@ table.overview{border-collapse:collapse;width:100%;min-width:800px;font-size:.96
 .to-top a{width:52px;height:52px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);background:var(--panel)}
 .to-top a:hover{background:var(--inv-bg);color:var(--inv-fg)}
 .to-top svg{width:20px;height:20px}
+.jump{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.15rem .8rem 1.35rem;border:0;border-radius:999px;background:var(--inv-bg);color:var(--inv-fg);font:500 .8rem/1 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.2);transition:opacity .25s,transform .25s}
+#lib-anchor{height:2.5rem}
+.jump svg{width:16px;height:16px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+.jump:hover{transform:translateX(-50%) translateY(-2px)}
+#jump-start svg{animation-name:nudgex}
+@keyframes nudgex{0%,100%{transform:translateX(-1px)}50%{transform:translateX(3px)}}
+.jump.gone{opacity:0;transform:translateX(-50%) translateY(16px);pointer-events:none}
 .ch-label{display:none}
 </style>
 </head>
@@ -275,7 +285,7 @@ table.overview{border-collapse:collapse;width:100%;min-width:800px;font-size:.96
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#start" aria-label="Zur Startseite">
-      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" stroke="#fff" stroke-width="2"/><path d="M9 10h3" stroke="#ffe24a" stroke-width="2.4"/><path d="M15 8.2v3.6" stroke="#ffe24a" stroke-width="2.4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg>
     </a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span></button>
     <ul id="menu">
@@ -317,6 +327,7 @@ table.overview{border-collapse:collapse;width:100%;min-width:800px;font-size:.96
       <p class="note"><em>Stand: Oktober 2026. Chatbots verändern sich schnell, darum können sich einzelne Angaben inzwischen geändert haben.</em></p>
     </div>
   </div>
+  <button class="jump" id="jump-start" type="button" aria-label="Direkt zu den Prompts in der Prompt-Bibliothek">Zu den Prompts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
 </section>
 
 <!-- ================= BEREICH 2: DO'S & DON'TS ================= -->
@@ -403,6 +414,7 @@ table.overview{border-collapse:collapse;width:100%;min-width:800px;font-size:.96
       </div>
     </div>
 
+    <div id="lib-anchor" aria-hidden="true"></div>
     <div class="filters-bar">
       <div class="filters" id="filters" role="toolbar" aria-label="Nach Fach filtern">
         <button class="chip" type="button" data-filter="alle" aria-pressed="true">Alle</button>
@@ -569,6 +581,7 @@ table.overview{border-collapse:collapse;width:100%;min-width:800px;font-size:.96
       </div>
     </div>
   </div>
+  <button class="jump" id="jump" type="button" aria-label="Zur Prompt-Bibliothek springen">Bibliothek <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button>
 </section>
 
 <!-- ================= BEREICH 4: CHATBOT-VERGLEICH ================= -->
@@ -760,7 +773,30 @@ table.overview{border-collapse:collapse;width:100%;min-width:800px;font-size:.96
   });
   window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
   window.addEventListener('popstate',function(){show(location.hash.slice(1));});
-  show(location.hash.slice(1),false);
+  show(location.hash.slice(1));window.addEventListener('load',function(){if(location.hash)window.scrollTo(0,0);});
+
+  /* ---------- Knopf «Bibliothek» ---------- */
+  var jump=document.getElementById('jump'), anchor=document.getElementById('lib-anchor');
+  function navH(){return document.querySelector('.nav').offsetHeight;}
+  function jumpCheck(){if(document.getElementById('prompts').hidden)return;var top=anchor.getBoundingClientRect().top;jump.classList.toggle('gone',top<window.innerHeight-40);}
+  jump.addEventListener('click',function(){
+    var smooth=true;try{smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+    window.scrollTo({top:anchor.getBoundingClientRect().bottom+window.scrollY-navH(),behavior:smooth?'smooth':'auto'});
+  });
+  window.addEventListener('scroll',jumpCheck,{passive:true});window.addEventListener('resize',jumpCheck);
+  window.addEventListener('hashchange',function(){setTimeout(jumpCheck,0);});
+  document.addEventListener('click',function(){setTimeout(jumpCheck,0);});
+  jumpCheck();
+
+  /* ---------- Knopf «Zu den Prompts» auf der Startseite ---------- */
+  document.getElementById('jump-start').addEventListener('click',function(){
+    try{history.pushState(null,'','#prompts');}catch(err){}
+    show('prompts');
+    requestAnimationFrame(function(){
+      var smooth=true;try{smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+      window.scrollTo({top:anchor.getBoundingClientRect().bottom+window.scrollY-navH(),behavior:smooth?'smooth':'auto'});
+    });
+  });
 
   /* ---------- Filter ---------- */
   var chips=[].slice.call(document.querySelectorAll('.chip')), groups=[].slice.call(document.querySelectorAll('.group'));
